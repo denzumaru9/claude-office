@@ -27,7 +27,7 @@ async function main() {
 
   // Build service graph
   const eventBus = new EventBus(redisPub, redisSub);
-  const adapter = createAdapter();
+  const adapter = createAdapter(config.RIGELHQ_ADAPTER);
   const sessionGateway = new SessionGateway(adapter, eventBus, db);
   const hookReceiver = new HookReceiver(eventBus);
   hookReceiver.setDb(db);
