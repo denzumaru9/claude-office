@@ -160,7 +160,8 @@ export function useSocket() {
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const sendMessage = (content: string, targetAgent?: string) => {
+  
+const sendMessage = (content: string, targetAgent?: string) => {
   if (socketRef.current?.connected) {
     const sessionId = useAgentStore.getState().activeSessionId;
 
@@ -178,6 +179,7 @@ export function useSocket() {
     });
   }
 };
+
   /** Ask the orchestrator's summarizer subagent to summarize text for TTS */
   const summarize = (text: string): Promise<string> => {
     return new Promise((resolve) => {
