@@ -223,8 +223,14 @@ export const useAgentStore = create<AgentStore>()(
       });
     },
 
+    
     handleEvent: (event: AgentEvent) => {
       set((state) => {
+        // Ignore duplicate events
+        if (state.events.some((item) => item.id === event.id)) {
+          return;
+        }
+
         // Push to activity feed (keep last 100)
         state.events.push(event);
         if (state.events.length > 100) {
