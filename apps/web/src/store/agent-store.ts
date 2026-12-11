@@ -500,20 +500,22 @@ export const useAgentStore = create<AgentStore>()(
       set((state) => {
         switch (event.type) {
           case 'created': {
-            if (!state.sessions.has(event.sessionId)) {
-              const now = Date.now();
-              state.sessions.set(event.sessionId, {
-                sessionId: event.sessionId,
-                projectName: event.projectName ?? 'Unknown',
-                status: 'active',
-                messages: [],
-                activeAgents: new Set(),
-                createdAt: now,
-                lastActive: now,
-              });
-            }
-            break;
-          }
+  if (!state.sessions.has(event.sessionId)) {
+    const now = Date.now();
+    state.sessions.set(event.sessionId, {
+      sessionId: event.sessionId,
+      projectName: event.projectName ?? 'Unknown',
+      status: 'active',
+      messages: [],
+      activeAgents: new Set(),
+      createdAt: now,
+      lastActive: now,
+    });
+  }
+
+  state.activeSessionId = event.sessionId;
+  break;
+}
           case 'switched': {
             state.activeSessionId = event.sessionId;
             break;
