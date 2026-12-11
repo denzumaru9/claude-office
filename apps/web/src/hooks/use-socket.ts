@@ -161,17 +161,23 @@ export function useSocket() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const sendMessage = (content: string, targetAgent?: string) => {
-    if (socketRef.current?.connected) {
-      socketRef.current.emit('chat:message', { content, targetAgent });
-      addMessage({
-        id: `user-${Date.now()}`,
-        sender: 'user',
-        content,
-        timestamp: Date.now(),
-      });
-    }
-  };
+  if (socketRef.current?.connected) {
+    const sessionId = useAgentStore.getState().activeSessionId;
 
+    socketRef.current.emit('chat:message', {
+      content,
+      targetAgent,
+      ...(sessionId ? { sessionId } : {}),
+    });
+
+    addMessage({
+      id: `user-${Date.now()}`,
+      sender: 'user',
+      content,
+      timestamp: Date.now(),
+    });
+  }
+};
   /** Ask the orchestrator's summarizer subagent to summarize text for TTS */
   const summarize = (text: string): Promise<string> => {
     return new Promise((resolve) => {
