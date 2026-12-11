@@ -91,10 +91,11 @@ export class WebSocketServer {
             // Send to existing session
             await this.sessionGateway.sendMessage(data.sessionId, data.content);
           } else {
-            // Create a new session
-            const projectName = data.projectName ?? 'default';
-            await this.sessionGateway.createSession(projectName, data.content);
-          }
+  // Create a new session
+  const projectName = data.projectName ?? 'default';
+  const sessionId = await this.sessionGateway.createSession(projectName, data.content);
+  socket.emit('session:created', { sessionId, projectName });
+}
         } catch (err) {
           console.error('[WS] Error routing message:', err);
           socket.emit('chat:error', { message: 'Failed to process message' });
